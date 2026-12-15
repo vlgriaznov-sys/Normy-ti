@@ -1,0 +1,20 @@
+{
+  "name": "Справочник трудозатрат — Теплоизоляция",
+  "short_name": "Нормы ТИ",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#E6ECF3",
+  "theme_color": "#1D4ED8",
+  "icons": [
+    {
+      "src": "assets/logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

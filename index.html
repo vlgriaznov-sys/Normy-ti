@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Нормы ТИ" />
+  <title>Справочник трудозатрат — Теплоизоляция</title>
+  <link rel="apple-touch-icon" href="assets/logo.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Верхняя фиксированная шапка -->
+  <header class="app-header">
+    <button id="btnMenu" class="icon-btn" aria-label="Оглавление">☰</button>
+    <div class="brand-wrap">
+      <img id="appLogo" src="assets/logo.png" alt="ВЕЛЕССТРОЙ" onerror="this.style.display='none'; document.getElementById('fallbackBrand').style.display='flex';" />
+      <div id="fallbackBrand" class="fallback-brand" style="display:none;">
+        <span class="fb-top">ВЕЛЕССТРОЙ</span>
+        <span class="fb-sub">МОНТАЖ</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="btnImportXl" class="hdr-act-btn blue" title="Загрузить проект из Excel">📂</button>
+      <button id="btnExportXl" class="hdr-act-btn green" title="Выгрузить проект в Excel">📥 Excel</button>
+      <input type="file" id="fileImportInput" accept=".xlsx" style="display:none;" />
+    </div>
+  </header>
+
+  <!-- Заголовок активного раздела -->
+  <div class="section-banner">
+    <span class="accent-bar"></span>
+    <h1 id="sectionTitle">О программе / Назначение</h1>
+  </div>
+
+  <!-- Выдвижное меню разделов (Оглавление) -->
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="navDrawer" class="nav-drawer">
+    <div class="drawer-head">
+      <span>Оглавление</span>
+      <div class="drawer-head-btns">
+        <button id="btnResetAll" class="mini-btn danger">Сброс</button>
+        <button id="btnCloseDrawer" class="mini-btn">✕</button>
+      </div>
+    </div>
+    <div id="tocContainer" class="drawer-body"></div>
+  </aside>
+
+  <!-- Основная область контента -->
+  <main id="mainContent" class="main-content"></main>
+
+  <!-- Всплывающее уведомление (Toast) -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Библиотека Excel (локальная для офлайн-работы) -->
+  <script src="xlsx.full.min.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
